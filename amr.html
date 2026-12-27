@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AMR Research | BioTrack</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f3f8f7;
+            color: #15363a;
+        }
+
+        header {
+            background: #092f35;
+            padding: 22px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Manrope', sans-serif;
+            font-size: 26px;
+            font-weight: 800;
+            color: #7de6d5;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #092f35, #087f73);
+            color: white;
+            padding: 55px 7%;
+        }
+
+        .hero small {
+            color: #7de6d5;
+            letter-spacing: 3px;
+            font-weight: bold;
+        }
+
+        .hero h1 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 38px;
+            margin: 18px 0;
+        }
+
+        .hero p {
+            max-width: 750px;
+            line-height: 1.8;
+            color: #d0e8e4;
+        }
+
+        .container {
+            padding: 35px 5%;
+        }
+
+        .label {
+            color: #079785;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .container h2 {
+            margin: 12px 0 20px;
+            font-family: 'Manrope', sans-serif;
+        }
+
+        .dashboard {
+            background: white;
+            border: 1px solid #e4eeec;
+            border-radius: 12px;
+            padding: 10px;
+            overflow: hidden;
+        }
+
+        iframe {
+            width: 100%;
+            height: 950px;
+            border: none;
+            border-radius: 8px;
+        }
+
+        .notice {
+            margin-top: 25px;
+            padding: 20px;
+            background: #e3f2ed;
+            border-left: 4px solid #079785;
+            border-radius: 7px;
+            font-size: 13px;
+            line-height: 1.8;
+            color: #476966;
+        }
+
+        .external {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 20px;
+            background: #087f73;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        footer {
+            background: #092f35;
+            color: #b7cfcb;
+            padding: 25px;
+            text-align: center;
+            font-size: 12px;
+            margin-top: 35px;
+        }
+
+        @media(max-width: 700px) {
+            .hero h1 {
+                font-size: 29px;
+            }
+
+            iframe {
+                height: 750px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+<header>
+    <div class="logo">BioTrack.</div>
+    <a href="dashboard.html">← Back to Workspace</a>
+</header>
+
+<section class="hero">
+
+    <small>BIOTRACK RESEARCH MODULE</small>
+
+    <h1>Antimicrobial Resistance Research</h1>
+
+    <p>
+        Explore antimicrobial resistance reporting data,
+        country-level trends, resistance categories and
+        experimental computational analysis through
+        the BioTrack research dashboard.
+    </p>
+
+</section>
+
+<main class="container">
+
+    <div class="label">RESEARCH & ANALYTICS</div>
+
+    <h2>AMR Analytics Dashboard</h2>
+
+    <div class="dashboard">
+
+        <iframe
+            src="https://biotrack-antibiotic-resistance-daashboard-2xlbuuxway52kkyzrs8z.streamlit.app/?embed=true"
+            title="BioTrack AMR Analytics Dashboard"
+            loading="lazy">
+        </iframe>
+
+    </div>
+
+    <a class="external"
+       href="https://biotrack-antibiotic-resistance-daashboard-2xlbuuxway52kkyzrs8z.streamlit.app/"
+       target="_blank">
+       Open Full Dashboard ↗
+    </a>
+
+    <div class="notice">
+        <strong>Research Disclaimer:</strong>
+        This dashboard is an educational and exploratory
+        research project. WHO reporting indicators should
+        not be interpreted as direct laboratory measurements
+        of bacterial resistance. Experimental model outputs
+        are not validated for clinical decisions.
+    </div>
+
+</main>
+
+<footer>
+    © 2026 BioTrack | Advancing Biotechnology Through Data & Intelligence
+</footer>
+
+</body>
+</html>

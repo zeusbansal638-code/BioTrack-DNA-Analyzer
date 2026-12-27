@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BioTrack | Research Intelligence</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f3f8f7;
+            color: #15363a;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 250px;
+            height: 100vh;
+            background: #092f35;
+            color: white;
+            padding: 30px 20px;
+            overflow-y: auto;
+        }
+
+        .logo {
+            font-family: 'Manrope', sans-serif;
+            font-size: 27px;
+            font-weight: 800;
+            color: #7de6d5;
+            margin-bottom: 45px;
+        }
+
+        .sidebar p {
+            color: #8baead;
+            font-size: 11px;
+            letter-spacing: 2px;
+            margin: 25px 0 12px;
+        }
+
+        .sidebar a {
+            display: block;
+            text-decoration: none;
+            color: #d1e3e1;
+            padding: 13px;
+            border-radius: 7px;
+            margin-bottom: 7px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #12645e;
+            color: white;
+        }
+
+        /* MAIN CONTENT */
+
+        .main {
+            margin-left: 250px;
+            padding: 35px 45px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            gap: 20px;
+        }
+
+        .topbar h1 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 29px;
+        }
+
+        .topbar span {
+            color: #71898a;
+            font-size: 13px;
+        }
+
+        /* WELCOME SECTION */
+
+        .welcome {
+            background: linear-gradient(120deg, #092f35, #087f73);
+            color: white;
+            padding: 38px;
+            border-radius: 14px;
+            margin-bottom: 35px;
+        }
+
+        .welcome h2 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 27px;
+            margin: 12px 0;
+        }
+
+        .welcome p {
+            color: #d0e8e4;
+            line-height: 1.8;
+            max-width: 650px;
+        }
+
+        .label {
+            color: #079785;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .section-title {
+            font-family: 'Manrope', sans-serif;
+            font-size: 23px;
+            margin: 12px 0 25px;
+        }
+
+        /* RESEARCH CARDS */
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border: 1px solid #e4eeec;
+            border-radius: 11px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px #092f3510;
+        }
+
+        .icon {
+            font-size: 30px;
+            margin-bottom: 18px;
+        }
+
+        .card h3 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 17px;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #71898a;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .card a {
+            display: inline-block;
+            margin-top: 18px;
+            color: #078b7c;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .card a:hover {
+            color: #092f35;
+        }
+
+        /* DISCLAIMER */
+
+        .notice {
+            margin-top: 35px;
+            background: #e3f2ed;
+            border-left: 4px solid #079785;
+            padding: 20px;
+            border-radius: 7px;
+        }
+
+        .notice p {
+            color: #476966;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* FOOTER */
+
+        footer {
+            margin-top: 45px;
+            color: #829696;
+            font-size: 12px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 1100px) {
+
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media(max-width: 950px) {
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 25px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">BioTrack.</div>
+
+        <p>WORKSPACE</p>
+
+        <a href="index.html">⌂ &nbsp; Home</a>
+
+        <a href="dashboard.html" class="active">
+            ▦ &nbsp; Overview
+        </a>
+
+        <p>RESEARCH</p>
+
+        <a href="amr.html">
+            ◈ &nbsp; AMR Analytics
+        </a>
+
+        <a href="bioinformatics.html">
+            🧬 &nbsp; Bioinformatics
+        </a>
+
+        <a href="#ai">
+            ✦ &nbsp; AI & Prediction
+        </a>
+
+        <a href="#repository">
+            ▤ &nbsp; Data Repository
+        </a>
+
+        <p>ACCOUNT</p>
+
+        <a href="#profile">
+            ◉ &nbsp; Researcher Profile
+        </a>
+
+    </aside>
+
+
+    <!-- MAIN WORKSPACE -->
+
+    <main class="main">
+
+        <div class="topbar">
+
+            <div>
+                <h1>Research Intelligence</h1>
+                <span>BioTrack Research Workspace</span>
+            </div>
+
+            <span>Independent Research Initiative</span>
+
+        </div>
+
+
+        <!-- WELCOME -->
+
+        <section class="welcome">
+
+            <div class="label" style="color:#7de6d5">
+                BIOTRACK RESEARCH PLATFORM
+            </div>
+
+            <h2>
+                Welcome to your research workspace.
+            </h2>
+
+            <p>
+                Explore biotechnology research, investigate
+                biological datasets and discover computational
+                approaches to scientific challenges.
+            </p>
+
+        </section>
+
+
+        <!-- RESEARCH MODULES -->
+
+        <div class="label">
+            YOUR RESEARCH ENVIRONMENT
+        </div>
+
+        <h2 class="section-title">
+            Explore Research Modules
+        </h2>
+
+
+        <section class="cards">
+
+
+            <!-- AMR ANALYTICS -->
+
+            <div class="card">
+
+                <div class="icon">🔬</div>
+
+                <h3>AMR Analytics</h3>
+
+                <p>
+                    Explore antimicrobial resistance reporting
+                    data through interactive visualisations,
+                    WHO reporting trends and country-level analysis.
+                </p>
+
+                <a href="amr.html">
+                    Open Research Module →
+                </a>
+
+            </div>
+
+
+            <!-- BIOINFORMATICS -->
+
+            <div class="card">
+
+                <div class="icon">🧬</div>
+
+                <h3>Bioinformatics</h3>
+
+                <p>
+                    Explore computational biology, DNA sequence
+                    analysis, protein analysis and biological
+                    data research.
+                </p>
+
+                <a href="bioinformatics.html">
+                    Open Research Module →
+                </a>
+
+            </div>
+
+
+            <!-- AI PREDICTION -->
+
+            <div class="card" id="ai">
+
+                <div class="icon">🤖</div>
+
+                <h3>AI & Prediction</h3>
+
+                <p>
+                    Discover machine learning applications
+                    and experimental computational models
+                    for biotechnology research.
+                </p>
+
+                <a href="#ai">
+                    Explore Module →
+                </a>
+
+            </div>
+
+
+            <!-- DATA REPOSITORY -->
+
+            <div class="card" id="repository">
+
+                <div class="icon">📊</div>
+
+                <h3>Research Data Repository</h3>
+
+                <p>
+                    Explore biological datasets, research
+                    resources and data organisation tools.
+                </p>
+
+                <a href="#repository">
+                    Explore Repository →
+                </a>
+
+            </div>
+
+
+            <!-- RESEARCHER PROFILE -->
+
+            <div class="card" id="profile">
+
+                <div class="icon">👩‍🔬</div>
+
+                <h3>Researcher Profile</h3>
+
+                <p>
+                    A dedicated space for researcher identities,
+                    academic interests and biotechnology projects.
+                </p>
+
+                <a href="#profile">
+                    View Profile →
+                </a>
+
+            </div>
+
+
+            <!-- RESEARCH LIBRARY -->
+
+            <div class="card">
+
+                <div class="icon">📚</div>
+
+                <h3>Research Library</h3>
+
+                <p>
+                    Discover research papers, scientific
+                    publications, learning materials and
+                    biotechnology references.
+                </p>
+
+                <a href="#repository">
+                    Explore Library →
+                </a>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- DISCLAIMER -->
+
+        <div class="notice">
+
+            <p>
+                <strong>Research Disclaimer:</strong>
+
+                BioTrack is an independent, student-led research
+                initiative. Its research modules are educational
+                and exploratory. They are not intended for clinical
+                diagnosis, treatment decisions or patient-specific
+                predictions.
+            </p>
+
+        </div>
+
+
+        <!-- FOOTER -->
+
+        <footer>
+            © 2026 BioTrack | Advancing Biotechnology Through Data & Intelligence
+        </footer>
+
+    </main>
+
+</body>
+
+</html>

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Bioinformatics | BioTrack</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f3f8f7;
+    color: #12383b;
+}
+
+header {
+    background: #092f35;
+    color: white;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 700;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+}
+
+.hero {
+    padding: 65px 7%;
+    background: linear-gradient(120deg, #092f35, #087f73);
+    color: white;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    max-width: 750px;
+    line-height: 1.8;
+    color: #d7eeeb;
+}
+
+.container {
+    padding: 45px 7%;
+}
+
+.section-title {
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+.description {
+    color: #617477;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.tool-card {
+    background: white;
+    padding: 28px;
+    border-radius: 14px;
+    margin-bottom: 35px;
+    box-shadow: 0 5px 22px rgba(0,0,0,0.06);
+}
+
+.tool-card h3 {
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.tool-card p {
+    color: #647779;
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+.badge {
+    display: inline-block;
+    background: #d9f3ed;
+    color: #087f73;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.analyzer-frame {
+    width: 100%;
+    height: 1100px;
+    border: none;
+    border-radius: 12px;
+    background: white;
+}
+
+.open-button {
+    display: inline-block;
+    background: #087f73;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 7px;
+    text-decoration: none;
+    margin-top: 18px;
+    font-weight: 600;
+}
+
+.open-button:hover {
+    background: #092f35;
+}
+
+.coming-soon {
+    background: #f1f6f5;
+    padding: 20px;
+    border-radius: 9px;
+    margin-top: 20px;
+}
+
+.disclaimer {
+    background: #e5f2ef;
+    padding: 22px;
+    border-left: 4px solid #087f73;
+    line-height: 1.7;
+    border-radius: 6px;
+    margin-top: 35px;
+}
+
+footer {
+    background: #092f35;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 50px;
+}
+
+@media(max-width: 700px) {
+
+    .hero h1 {
+        font-size: 31px;
+    }
+
+    .analyzer-frame {
+        height: 1250px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">🧬 BioTrack</div>
+
+    <a href="dashboard.html">← Back to Workspace</a>
+
+</header>
+
+
+<section class="hero">
+
+    <h1>Bioinformatics Research Centre</h1>
+
+    <p>
+        Explore computational biology through functional
+        sequence analysis tools, biological data interpretation
+        and research intelligence.
+    </p>
+
+</section>
+
+
+<main class="container">
+
+    <h2 class="section-title">
+        Research & Analysis Tools
+    </h2>
+
+    <p class="description">
+        Access computational tools developed as part of
+        the BioTrack biotechnology research initiative.
+    </p>
+
+
+    <!-- DNA ANALYZER -->
+
+    <section class="tool-card">
+
+        <span class="badge">LIVE RESEARCH TOOL</span>
+
+        <h3>🧬 DNA Sequence Analyzer</h3>
+
+        <p>
+            Analyze DNA sequences using computational
+            biology techniques. Explore nucleotide composition,
+            GC content, reverse complements, RNA transcription,
+            protein translation and ORF detection.
+        </p>
+
+        <iframe
+            class="analyzer-frame"
+            src="https://biotrack-dna-analyzer-dedxg9qqw7dwnn5dpb9uuq.streamlit.app/?embed=true"
+            title="BioTrack DNA Sequence Analyzer"
+            loading="lazy">
+        </iframe>
+
+        <a
+            class="open-button"
+            href="https://biotrack-dna-analyzer-dedxg9qqw7dwnn5dpb9uuq.streamlit.app/"
+            target="_blank">
+            Open Full DNA Analyzer →
+        </a>
+
+    </section>
+
+
+    <!-- FUTURE TOOLS -->
+
+    <h2 class="section-title">
+        Upcoming Research Modules
+    </h2>
+
+
+    <section class="tool-card">
+
+        <h3>🧪 Protein Sequence Analysis</h3>
+
+        <p>
+            Explore protein sequences, amino acid composition
+            and computational protein analysis.
+        </p>
+
+        <div class="coming-soon">
+            Coming Soon
+        </div>
+
+    </section>
+
+
+    <section class="tool-card">
+
+        <h3>📊 Biological Data Analysis</h3>
+
+        <p>
+            Analyze biological datasets using computational
+            methods and statistical approaches.
+        </p>
+
+        <div class="coming-soon">
+            Coming Soon
+        </div>
+
+    </section>
+
+
+    <section class="tool-card">
+
+        <h3>🔬 Computational Biology</h3>
+
+        <p>
+            Explore computational approaches to biological
+            research and molecular data analysis.
+        </p>
+
+        <div class="coming-soon">
+            Coming Soon
+        </div>
+
+    </section>
+
+
+    <div class="disclaimer">
+
+        <strong>Research Disclaimer</strong>
+
+        <p>
+            BioTrack is an independent, student-led research
+            initiative. Its computational tools are intended
+            for educational and research purposes.
+            Outputs are not clinically validated and must
+            not be used for medical diagnosis or treatment.
+        </p>
+
+    </div>
+
+</main>
+
+
+<footer>
+
+    BioTrack | Advancing Biotechnology Through Data & Intelligence.
+
+</footer>
+
+</body>
+</html>

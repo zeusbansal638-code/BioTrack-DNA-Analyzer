@@ -2,511 +2,548 @@
 <html lang="en">
 
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>BioTrack | Biotechnology & Research Intelligence</title>
+    <title>BioTrack | Biotechnology & Research Intelligence</title>
 
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta name="description" content="BioTrack is an independent student-led biotechnology and research intelligence initiative exploring bioinformatics, antimicrobial resistance and computational biology.">
 
-<style>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+    <style>
 
-html {
-    scroll-behavior: smooth;
-}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-body {
-    font-family: 'DM Sans', sans-serif;
-    background: #f7faf9;
-    color: #102d32;
-}
+        html {
+            scroll-behavior: smooth;
+        }
 
-/* HEADER */
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f7faf9;
+            color: #102d32;
+        }
 
-header {
-    background: white;
-    min-height: 76px;
-    padding: 18px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 20px;
-}
+        /* HEADER */
 
-.logo {
-    font-family: 'Manrope', sans-serif;
-    font-size: 28px;
-    font-weight: 800;
-    color: #087f73;
-}
+        header {
+            background: #ffffff;
+            min-height: 76px;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.03);
+        }
 
-nav {
-    display: flex;
-    gap: 28px;
-    flex-wrap: wrap;
-}
+        .logo {
+            font-family: 'Manrope', sans-serif;
+            font-size: 28px;
+            font-weight: 800;
+            color: #087f73;
+        }
 
-nav a {
-    text-decoration: none;
-    color: #34565a;
-    font-size: 14px;
-    font-weight: 600;
-}
+        nav {
+            display: flex;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
 
-nav a:hover {
-    color: #08a895;
-}
+        nav a {
+            text-decoration: none;
+            color: #34565a;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
 
-/* HERO */
+        nav a:hover {
+            color: #08a895;
+        }
 
-.hero {
-    min-height: 570px;
-    padding: 110px 8%;
-    display: flex;
-    align-items: center;
-    background: linear-gradient(120deg, #092f35, #087f73);
-    color: white;
-}
+        /* HERO */
 
-.hero-content {
-    max-width: 850px;
-}
+        .hero {
+            min-height: 570px;
+            padding: 110px 8%;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(120deg, #092f35, #087f73);
+            color: white;
+        }
 
-.tag {
-    color: #7de6d5;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-}
+        .hero-content {
+            max-width: 850px;
+        }
 
-.hero h1 {
-    font-family: 'Manrope', sans-serif;
-    font-size: clamp(38px, 5vw, 62px);
-    line-height: 1.2;
-    margin: 25px 0;
-}
+        .tag {
+            color: #7de6d5;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
 
-.hero p {
-    font-size: 17px;
-    line-height: 1.9;
-    color: #d4e9e7;
-    max-width: 680px;
-}
+        .hero h1 {
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(38px, 5vw, 62px);
+            line-height: 1.2;
+            margin: 25px 0;
+        }
 
-.button {
-    display: inline-block;
-    margin-top: 32px;
-    padding: 15px 28px;
-    background: #7de6d5;
-    color: #073c3c;
-    border-radius: 6px;
-    text-decoration: none;
-    font-weight: 700;
-    transition: 0.3s;
-}
+        .hero p {
+            font-size: 17px;
+            line-height: 1.9;
+            color: #d4e9e7;
+            max-width: 680px;
+        }
 
-.button:hover {
-    background: white;
-    transform: translateY(-3px);
-}
+        .button {
+            display: inline-block;
+            margin-top: 32px;
+            padding: 15px 28px;
+            background: #7de6d5;
+            color: #073c3c;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.3s;
+        }
 
-/* GENERAL SECTIONS */
+        .button:hover {
+            background: white;
+            transform: translateY(-3px);
+        }
 
-.section {
-    padding: 85px 8%;
-}
+        /* GENERAL SECTIONS */
 
-.section-label {
-    color: #079785;
-    font-weight: 700;
-    letter-spacing: 2px;
-    font-size: 12px;
-    text-transform: uppercase;
-}
+        .section {
+            padding: 85px 8%;
+        }
 
-.section h2 {
-    font-family: 'Manrope', sans-serif;
-    font-size: clamp(28px, 4vw, 38px);
-    margin: 16px 0;
-}
+        .section-label {
+            color: #079785;
+            font-weight: 700;
+            letter-spacing: 2px;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
 
-.description {
-    color: #647b7e;
-    line-height: 1.9;
-    max-width: 750px;
-    font-size: 16px;
-}
+        .section h2 {
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(28px, 4vw, 38px);
+            margin: 16px 0;
+        }
 
-/* CARDS */
+        .description {
+            color: #647b7e;
+            line-height: 1.9;
+            max-width: 750px;
+            font-size: 16px;
+        }
 
-.cards {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 25px;
-    margin-top: 40px;
-}
+        /* FOCUS AREA CARDS */
 
-.card {
-    background: white;
-    padding: 35px;
-    border: 1px solid #e5eeee;
-    border-radius: 12px;
-    transition: 0.3s;
-}
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
 
-.card:hover {
-    transform: translateY(-7px);
-    box-shadow: 0 15px 35px rgba(12, 69, 69, 0.09);
-}
+        .card {
+            background: white;
+            padding: 35px;
+            border: 1px solid #e5eeee;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
 
-.card-icon {
-    font-size: 34px;
-    margin-bottom: 20px;
-}
+        .card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 15px 35px rgba(12, 69, 69, 0.09);
+        }
 
-.card h3 {
-    font-family: 'Manrope', sans-serif;
-    font-size: 19px;
-    margin-bottom: 13px;
-}
+        .card-icon {
+            font-size: 34px;
+            margin-bottom: 20px;
+        }
 
-.card p {
-    color: #647b7e;
-    font-size: 14px;
-    line-height: 1.9;
-}
+        .card h3 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 19px;
+            margin-bottom: 13px;
+        }
 
-.card-link {
-    display: block;
-    text-decoration: none;
-    color: inherit;
-}
+        .card p {
+            color: #647b7e;
+            font-size: 14px;
+            line-height: 1.9;
+        }
 
-.card-link:focus-visible {
-    outline: 3px solid #08a895;
-    outline-offset: 4px;
-}
+        .card-link {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+        }
 
-/* RESEARCH */
+        .card-link:focus-visible {
+            outline: 3px solid #08a895;
+            outline-offset: 4px;
+        }
 
-.research {
-    background: #eaf5f2;
-}
+        /* RESEARCH SECTION */
 
-.research-box {
-    background: white;
-    padding: 42px;
-    border-radius: 14px;
-    margin-top: 30px;
-    border: 1px solid #dcebe7;
-}
+        .research {
+            background: #eaf5f2;
+        }
 
-.research-box h3 {
-    font-family: 'Manrope', sans-serif;
-    font-size: 23px;
-}
+        .research-box {
+            background: white;
+            padding: 42px;
+            border-radius: 14px;
+            margin-top: 30px;
+            border: 1px solid #dcebe7;
+        }
 
-.research-box p {
-    color: #647b7e;
-    line-height: 1.9;
-    margin-top: 15px;
-    max-width: 750px;
-}
+        .research-box h3 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 23px;
+        }
 
-/* CONTACT */
+        .research-box p {
+            color: #647b7e;
+            line-height: 1.9;
+            margin-top: 15px;
+            max-width: 750px;
+        }
 
-.contact-box {
-    margin-top: 30px;
-    padding: 35px;
-    background: white;
-    border: 1px solid #e5eeee;
-    border-radius: 12px;
-}
+        /* CONTACT */
 
-/* FOOTER */
+        .contact-box {
+            margin-top: 30px;
+            padding: 35px;
+            background: white;
+            border: 1px solid #e5eeee;
+            border-radius: 12px;
+        }
 
-footer {
-    background: #092f35;
-    color: white;
-    padding: 45px 8%;
-    text-align: center;
-}
+        /* FOOTER */
 
-footer h3 {
-    font-size: 26px;
-}
+        footer {
+            background: #092f35;
+            color: white;
+            padding: 45px 8%;
+            text-align: center;
+        }
 
-footer p {
-    color: #b9d1ce;
-    font-size: 13px;
-    margin-top: 12px;
-}
+        footer h3 {
+            font-size: 26px;
+        }
 
-/* MOBILE */
+        footer p {
+            color: #b9d1ce;
+            font-size: 13px;
+            margin-top: 12px;
+        }
 
-@media(max-width: 850px) {
+        /* RESPONSIVE DESIGN */
 
-    header {
-        flex-direction: column;
-        justify-content: center;
-    }
+        @media(max-width: 850px) {
 
-    nav {
-        justify-content: center;
-        gap: 16px;
-    }
+            header {
+                flex-direction: column;
+                justify-content: center;
+            }
 
-    .hero {
-        min-height: 500px;
-        padding: 80px 7%;
-    }
+            nav {
+                justify-content: center;
+                gap: 16px;
+            }
 
-    .cards {
-        grid-template-columns: 1fr;
-    }
+            .hero {
+                min-height: 500px;
+                padding: 80px 7%;
+            }
 
-    .section {
-        padding: 65px 7%;
-    }
+            .section {
+                padding: 65px 7%;
+            }
 
-    .research-box {
-        padding: 25px;
-    }
-}
+            .research-box {
+                padding: 25px;
+            }
+        }
 
-</style>
+        @media(max-width: 600px) {
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            nav {
+                gap: 12px;
+            }
+        }
+
+    </style>
+
 </head>
 
 <body>
 
-<!-- HEADER -->
+    <!-- HEADER -->
 
-<header>
+    <header>
 
-    <div class="logo">BioTrack.</div>
+        <div class="logo">BioTrack.</div>
 
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#research">Research</a>
-        <a href="#technology">Technology</a>
-        <a href="#contact">Contact</a>
-    </nav>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#research">Research</a>
+            <a href="#technology">Technology</a>
+            <a href="#contact">Contact</a>
+        </nav>
 
-</header>
-
-
-<!-- HERO -->
-
-<section class="hero" id="home">
-
-    <div class="hero-content">
-
-        <div class="tag">
-            Biotechnology · Data · Intelligence
-        </div>
-
-        <h1>
-            Advancing Biotechnology Through Data & Intelligence.
-        </h1>
-
-        <p>
-            Exploring the intersection of biotechnology,
-            computational research and artificial intelligence
-            to support scientific discovery and data-driven insights.
-        </p>
-
-        <a href="#research" class="button">
-            Explore Our Research →
-        </a>
-
-    </div>
-
-</section>
+    </header>
 
 
-<!-- ABOUT -->
+    <!-- HERO SECTION -->
 
-<section class="section" id="about">
+    <section class="hero" id="home">
 
-    <div class="section-label">Who We Are</div>
+        <div class="hero-content">
 
-    <h2>Science meets technology.</h2>
+            <div class="tag">
+                Biotechnology · Data · Intelligence
+            </div>
 
-    <p class="description">
-        BioTrack is an independent, student-led biotechnology
-        and research initiative focused on exploring scientific
-        data, computational approaches and emerging technologies
-        to understand complex biological challenges.
-    </p>
-
-</section>
-
-
-<!-- FOCUS AREAS -->
-
-<section class="section" id="technology">
-
-    <div class="section-label">Our Focus Areas</div>
-
-    <h2>Exploring the future of biotechnology.</h2>
-
-    <p class="description">
-        Discover our research areas and interactive computational tools.
-    </p>
-
-    <div class="cards">
-
-        <!-- BIOINFORMATICS -->
-
-        <a href="https://zeusbansal638-code.github.io/BioTrack-DNA-Analyzer/bioinformatics.html"
-           class="card card-link">
-
-            <div class="card-icon">🧬</div>
-
-            <h3>Bioinformatics</h3>
+            <h1>
+                Advancing Biotechnology Through Data & Intelligence.
+            </h1>
 
             <p>
-                Explore DNA sequence analysis, protein analysis,
-                biological data and computational molecular research.
+                Exploring the intersection of biotechnology,
+                computational research and artificial intelligence
+                to support scientific discovery and data-driven insights.
             </p>
 
-        </a>
-
-
-        <!-- PROTEIN ANALYZER -->
-
-        <a href="https://zeusbansal638-code.github.io/BioTrack-DNA-Analyzer/protein.html"
-           class="card card-link">
-
-            <div class="card-icon">🧪</div>
-
-            <h3>Protein Sequence Analyzer</h3>
-
-            <p>
-                Analyze protein sequences, amino acid composition,
-                molecular weight, theoretical pI, GRAVY score
-                and physicochemical properties.
-            </p>
-
-        </a>
-
-
-        <!-- AMR -->
-
-        <a href="https://zeusbansal638-code.github.io/BioTrack-DNA-Analyzer/amr.html"
-           class="card card-link">
-
-            <div class="card-icon">🔬</div>
-
-            <h3>Antimicrobial Resistance</h3>
-
-            <p>
-                Analyze antimicrobial resistance reporting data
-                and explore global AMR research trends.
-            </p>
-
-        </a>
-
-
-        <!-- AI -->
-
-        <div class="card">
-
-            <div class="card-icon">🤖</div>
-
-            <h3>AI in Biotechnology</h3>
-
-            <p>
-                Investigate applications of artificial
-                intelligence, machine learning and
-                computational biology.
-            </p>
+            <a href="#research" class="button">
+                Explore Our Research →
+            </a>
 
         </div>
 
-    </div>
-
-</section>
+    </section>
 
 
-<!-- RESEARCH -->
+    <!-- ABOUT SECTION -->
 
-<section class="section research" id="research">
+    <section class="section" id="about">
 
-    <div class="section-label">Research & Analytics</div>
+        <div class="section-label">Who We Are</div>
 
-    <h2>Turning biological data into insights.</h2>
-
-    <div class="research-box">
-
-        <h3>BioTrack AMR Analytics</h3>
-
-        <p>
-            Our initial research project explores antimicrobial
-            resistance reporting data through interactive
-            visualisations and exploratory analytics.
-        </p>
-
-        <a
-            class="button"
-            href="https://biotrack-antibiotic-resistance-daashboard-2xlbuuxway52kkyzrs8z.streamlit.app/"
-            target="_blank"
-            rel="noopener noreferrer">
-
-            Open AMR Dashboard →
-
-        </a>
-
-    </div>
-
-</section>
-
-
-<!-- CONTACT -->
-
-<section class="section" id="contact">
-
-    <div class="section-label">Connect With Us</div>
-
-    <h2>Be part of scientific exploration.</h2>
-
-    <div class="contact-box">
+        <h2>Science meets technology.</h2>
 
         <p class="description">
-            BioTrack aims to create opportunities for students
-            and researchers interested in biotechnology,
-            bioinformatics and scientific innovation.
+            BioTrack is an independent, student-led biotechnology
+            and research initiative focused on exploring scientific
+            data, computational approaches and emerging technologies
+            to understand complex biological challenges.
         </p>
 
-    </div>
-
-</section>
+    </section>
 
 
-<!-- FOOTER -->
+    <!-- TECHNOLOGY AND FOCUS AREAS -->
 
-<footer>
+    <section class="section" id="technology">
 
-    <h3>BioTrack.</h3>
+        <div class="section-label">Our Focus Areas</div>
 
-    <p>
-        Advancing Biotechnology Through Data & Intelligence.
-    </p>
+        <h2>Exploring the future of biotechnology.</h2>
 
-    <p>
-        Independent student-led research initiative | 2026
-    </p>
+        <p class="description">
+            Discover our research tools and areas of scientific exploration.
+        </p>
 
-</footer>
+        <div class="cards">
+
+            <!-- BIOINFORMATICS -->
+
+            <a href="bioinformatics.html" class="card card-link">
+
+                <div class="card-icon">🧬</div>
+
+                <h3>Bioinformatics</h3>
+
+                <p>
+                    Exploring biological data, computational methods,
+                    sequence analysis and molecular research.
+                </p>
+
+            </a>
+
+
+            <!-- PROTEIN ANALYZER -->
+
+            <a href="protein.html" class="card card-link">
+
+                <div class="card-icon">🧪</div>
+
+                <h3>Protein Sequence Analyzer</h3>
+
+                <p>
+                    Analyze protein sequences, amino acid composition,
+                    molecular weight and physicochemical properties
+                    through computational analysis.
+                </p>
+
+            </a>
+
+
+            <!-- ANTIMICROBIAL RESISTANCE -->
+
+            <a href="amr.html" class="card card-link">
+
+                <div class="card-icon">🔬</div>
+
+                <h3>Antimicrobial Resistance</h3>
+
+                <p>
+                    Analysing antimicrobial resistance reporting data
+                    and exploring global AMR research trends.
+                </p>
+
+            </a>
+
+
+            <!-- AI IN BIOTECHNOLOGY -->
+
+            <div class="card">
+
+                <div class="card-icon">🤖</div>
+
+                <h3>AI in Biotechnology</h3>
+
+                <p>
+                    Investigating applications of artificial
+                    intelligence, machine learning and
+                    computational biology.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- RESEARCH SECTION -->
+
+    <section class="section research" id="research">
+
+        <div class="section-label">Research & Analytics</div>
+
+        <h2>Turning biological data into insights.</h2>
+
+        <div class="research-box">
+
+            <h3>BioTrack AMR Analytics</h3>
+
+            <p>
+                Our initial research project explores antimicrobial
+                resistance reporting data through interactive
+                visualisations and exploratory analytics.
+            </p>
+
+            <a
+                class="button"
+                href="https://biotrack-antibiotic-resistance-daashboard-2xlbuuxway52kkyzrs8z.streamlit.app/"
+                target="_blank"
+                rel="noopener noreferrer">
+
+                Open AMR Dashboard →
+
+            </a>
+
+        </div>
+
+        <div class="research-box">
+
+            <h3>BioTrack DNA Sequence Analyzer</h3>
+
+            <p>
+                An educational computational tool for exploring
+                DNA sequences, nucleotide composition, GC content,
+                reverse complement, transcription and translation.
+            </p>
+
+            <a
+                class="button"
+                href="https://biotrack-dna-analyzer-dedxg9qqw7dwnn5dpb9uuq.streamlit.app/"
+                target="_blank"
+                rel="noopener noreferrer">
+
+                Open DNA Analyzer →
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTACT SECTION -->
+
+    <section class="section" id="contact">
+
+        <div class="section-label">Connect With Us</div>
+
+        <h2>Be part of scientific exploration.</h2>
+
+        <div class="contact-box">
+
+            <p class="description">
+                BioTrack aims to create opportunities for students
+                and researchers interested in biotechnology,
+                bioinformatics and scientific innovation.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h3>BioTrack.</h3>
+
+        <p>
+            Advancing Biotechnology Through Data & Intelligence.
+        </p>
+
+        <p>
+            Independent student-led research initiative | 2026
+        </p>
+
+    </footer>
 
 </body>
+
 </html>

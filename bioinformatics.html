@@ -1,16 +1,14 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Bioinformatics | BioTrack</title>
 
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-
 * {
     margin: 0;
     padding: 0;
@@ -127,11 +125,19 @@ header a {
     background: #092f35;
 }
 
-.coming-soon {
-    background: #f1f6f5;
-    padding: 20px;
-    border-radius: 9px;
-    margin-top: 20px;
+.protein-button {
+    display: inline-block;
+    background: #087f73;
+    color: white;
+    padding: 14px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    margin-top: 12px;
+}
+
+.protein-button:hover {
+    background: #092f35;
 }
 
 .disclaimer {
@@ -151,8 +157,7 @@ footer {
     margin-top: 50px;
 }
 
-@media(max-width: 700px) {
-
+@media(max-width:700px) {
     .hero h1 {
         font-size: 31px;
     }
@@ -160,47 +165,34 @@ footer {
     .analyzer-frame {
         height: 1250px;
     }
-
 }
-
 </style>
 </head>
 
 <body>
 
 <header>
-
     <div class="logo">🧬 BioTrack</div>
-
     <a href="dashboard.html">← Back to Workspace</a>
-
 </header>
 
-
 <section class="hero">
-
     <h1>Bioinformatics Research Centre</h1>
-
     <p>
         Explore computational biology through functional
         sequence analysis tools, biological data interpretation
         and research intelligence.
     </p>
-
 </section>
-
 
 <main class="container">
 
-    <h2 class="section-title">
-        Research & Analysis Tools
-    </h2>
+    <h2 class="section-title">Research & Analysis Tools</h2>
 
     <p class="description">
         Access computational tools developed as part of
         the BioTrack biotechnology research initiative.
     </p>
-
 
     <!-- DNA ANALYZER -->
 
@@ -211,88 +203,72 @@ footer {
         <h3>🧬 DNA Sequence Analyzer</h3>
 
         <p>
-            Analyze DNA sequences using computational
-            biology techniques. Explore nucleotide composition,
-            GC content, reverse complements, RNA transcription,
+            Analyze DNA sequences using computational biology.
+            Explore nucleotide composition, GC content,
+            reverse complements, RNA transcription,
             protein translation and ORF detection.
         </p>
 
         <iframe
             class="analyzer-frame"
             src="https://biotrack-dna-analyzer-dedxg9qqw7dwnn5dpb9uuq.streamlit.app/?embed=true"
-            title="BioTrack DNA Sequence Analyzer"
+            title="DNA Analyzer"
             loading="lazy">
         </iframe>
 
-        <a
-            class="open-button"
-            href="https://biotrack-dna-analyzer-dedxg9qqw7dwnn5dpb9uuq.streamlit.app/"
-            target="_blank">
-            Open Full DNA Analyzer →
+        <a class="open-button"
+           href="https://biotrack-dna-analyzer-dedxg9qqw7dwnn5dpb9uuq.streamlit.app/"
+           target="_blank">
+           Open Full DNA Analyzer →
         </a>
 
     </section>
 
-
-    <!-- FUTURE TOOLS -->
-
-    <h2 class="section-title">
-        Upcoming Research Modules
-    </h2>
-
+    <!-- PROTEIN ANALYZER -->
 
     <section class="tool-card">
 
-        <h3>🧪 Protein Sequence Analysis</h3>
+        <span class="badge">NEW RESEARCH TOOL</span>
+
+        <h3>🧪 Protein Sequence Analyzer</h3>
 
         <p>
-            Explore protein sequences, amino acid composition
-            and computational protein analysis.
+            Analyze protein sequences directly within BioTrack.
+            Explore amino acid composition, molecular weight,
+            theoretical isoelectric point, GRAVY score,
+            aromaticity and other physicochemical properties.
         </p>
 
-        <div class="coming-soon">
-            Coming Soon
-        </div>
+        <a class="protein-button" href="protein.html">
+            Launch Protein Sequence Analyzer →
+        </a>
 
     </section>
 
+    <!-- UPCOMING MODULES -->
+
+    <h2 class="section-title">Upcoming Research Modules</h2>
 
     <section class="tool-card">
-
         <h3>📊 Biological Data Analysis</h3>
-
         <p>
             Analyze biological datasets using computational
             methods and statistical approaches.
         </p>
-
-        <div class="coming-soon">
-            Coming Soon
-        </div>
-
+        <span class="badge">COMING SOON</span>
     </section>
 
-
     <section class="tool-card">
-
         <h3>🔬 Computational Biology</h3>
-
         <p>
             Explore computational approaches to biological
             research and molecular data analysis.
         </p>
-
-        <div class="coming-soon">
-            Coming Soon
-        </div>
-
+        <span class="badge">COMING SOON</span>
     </section>
 
-
     <div class="disclaimer">
-
         <strong>Research Disclaimer</strong>
-
         <p>
             BioTrack is an independent, student-led research
             initiative. Its computational tools are intended
@@ -300,45 +276,14 @@ footer {
             Outputs are not clinically validated and must
             not be used for medical diagnosis or treatment.
         </p>
-
     </div>
 
 </main>
 
-
 <footer>
-
     BioTrack | Advancing Biotechnology Through Data & Intelligence.
-
 </footer>
-<section style="
-    padding: 35px;
-    margin: 30px auto;
-    max-width: 1100px;
-    background: #102b3f;
-    color: white;
-    border-radius: 14px;
-    text-align: center;
-">
-    <h2>Protein Sequence Analyzer</h2>
-
-    <p style="margin: 15px 0; line-height: 1.7;">
-        Analyze protein sequences, calculate molecular properties,
-        and explore amino acid composition using BioTrack.
-    </p>
-
-    <a href="protein.html" style="
-        display: inline-block;
-        padding: 13px 25px;
-        background: #19b5b0;
-        color: white;
-        text-decoration: none;
-        border-radius: 7px;
-        font-weight: bold;
-    ">
-        Launch Protein Analyzer →
-    </a>
-</section>
 
 </body>
 </html>
+```

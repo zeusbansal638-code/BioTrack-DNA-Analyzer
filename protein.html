@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BioTrack | Protein Sequence Analyzer</title>
+
+<style>
+:root {
+    --navy: #102b3f;
+    --teal: #087f8c;
+    --cyan: #19b5b0;
+    --bg: #f2f7f8;
+    --white: #ffffff;
+    --text: #263b49;
+    --muted: #71818c;
+    --border: #dce7eb;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+header {
+    background: var(--navy);
+    color: white;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #39d4ca;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.hero {
+    background: linear-gradient(120deg, #102b3f, #087f8c);
+    color: white;
+    padding: 55px 7%;
+}
+
+.hero h1 {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    max-width: 750px;
+    line-height: 1.7;
+    color: #d8eeee;
+}
+
+.container {
+    width: 86%;
+    max-width: 1200px;
+    margin: 35px auto;
+}
+
+.card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 20px rgba(16,43,63,0.04);
+}
+
+.card h2 {
+    color: var(--navy);
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.description {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+textarea {
+    width: 100%;
+    min-height: 180px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 16px;
+    font-family: monospace;
+    font-size: 14px;
+    resize: vertical;
+    outline: none;
+}
+
+textarea:focus {
+    border-color: var(--teal);
+}
+
+input[type="file"] {
+    margin: 15px 0;
+    max-width: 100%;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+button {
+    padding: 12px 21px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.primary {
+    background: var(--teal);
+    color: white;
+}
+
+.primary:hover {
+    background: var(--navy);
+}
+
+.secondary {
+    background: #e8f3f4;
+    color: var(--teal);
+}
+
+.error {
+    display: none;
+    background: #fff0f0;
+    color: #b42318;
+    border: 1px solid #f5caca;
+    padding: 13px;
+    border-radius: 8px;
+    margin-top: 15px;
+}
+
+.success {
+    display: none;
+    background: #e9f8f2;
+    color: #16734b;
+    padding: 13px;
+    border-radius: 8px;
+    margin-top: 15px;
+}
+
+.results {
+    display: none;
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.metric {
+    background: #f1f8f9;
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 4px solid var(--teal);
+}
+
+.metric h3 {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 10px;
+}
+
+.metric p {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--navy);
+    overflow-wrap: anywhere;
+}
+
+.metric small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    padding: 11px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    font-size: 13px;
+}
+
+th {
+    background: #edf5f6;
+    color: var(--navy);
+}
+
+.chart {
+    margin-top: 18px;
+}
+
+.bar-row {
+    display: grid;
+    grid-template-columns: 35px 1fr 55px;
+    gap: 10px;
+    align-items: center;
+    margin: 9px 0;
+    font-size: 13px;
+}
+
+.bar-bg {
+    height: 13px;
+    background: #e8eff1;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--teal), var(--cyan));
+    border-radius: 20px;
+}
+
+.note {
+    background: #fff9e9;
+    border-left: 4px solid #e3aa36;
+    padding: 15px;
+    line-height: 1.6;
+    font-size: 13px;
+    margin-top: 18px;
+}
+
+footer {
+    background: var(--navy);
+    color: #d6e3e8;
+    text-align: center;
+    padding: 25px;
+    margin-top: 55px;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+@media(max-width:650px) {
+    .container {
+        width: 92%;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Bio<span>Track</span></div>
+    <a href="index.html">← Back to Main Website</a>
+</header>
+
+<section class="hero">
+    <h1>Protein Sequence Analyzer</h1>
+    <p>
+        Explore protein sequences through computational analysis.
+        Calculate physicochemical properties, examine amino acid
+        composition and generate a downloadable research report.
+    </p>
+</section>
+
+<main class="container">
+
+<section class="card">
+    <h2>Sequence Input</h2>
+
+    <p class="description">
+        Enter a protein sequence using the 20 standard amino acid
+        one-letter codes. You can also upload a FASTA file.
+    </p>
+
+    <textarea id="sequence" placeholder="Example: MKWVTFISLLLLFSSAYSRGVFRRDTHKSEIAHRFKDLGE"></textarea>
+
+    <input type="file" id="fastaFile" accept=".fasta,.fa,.txt">
+
+    <div class="buttons">
+        <button class="primary" onclick="analyzeProtein()">Analyze Protein</button>
+        <button class="secondary" onclick="loadSample()">Load Sample</button>
+        <button class="secondary" onclick="clearAll()">Clear</button>
+    </div>
+
+    <div class="error" id="error"></div>
+    <div class="success" id="success"></div>
+</section>
+
+<section class="results" id="results">
+
+    <section class="card">
+        <h2>Protein Overview</h2>
+
+        <div class="metrics">
+            <div class="metric">
+                <h3>Sequence Length</h3>
+                <p id="length">—</p>
+                <small>Amino acid residues</small>
+            </div>
+
+            <div class="metric">
+                <h3>Molecular Weight</h3>
+                <p id="weight">—</p>
+                <small>Daltons (Da)</small>
+            </div>
+
+            <div class="metric">
+                <h3>Theoretical pI</h3>
+                <p id="pi">—</p>
+                <small>Estimated isoelectric point</small>
+            </div>
+
+            <div class="metric">
+                <h3>GRAVY Score</h3>
+                <p id="gravy">—</p>
+                <small>Hydropathy index</small>
+            </div>
+
+            <div class="metric">
+                <h3>Aromaticity</h3>
+                <p id="aromaticity">—</p>
+                <small>Fraction of aromatic residues</small>
+            </div>
+
+            <div class="metric">
+                <h3>Charged Residues</h3>
+                <p id="charged">—</p>
+                <small>Acidic + basic residues</small>
+            </div>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>Amino Acid Composition</h2>
+        <p class="description">
+            Distribution of the 20 standard amino acids in the sequence.
+        </p>
+
+        <div id="compositionChart" class="chart"></div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Amino Acid</th>
+                    <th>Count</th>
+                    <th>Percentage</th>
+                </tr>
+            </thead>
+            <tbody id="compositionTable"></tbody>
+        </table>
+    </section>
+
+    <section class="card">
+        <h2>Physicochemical Properties</h2>
+
+        <table>
+            <tbody id="propertiesTable"></tbody>
+        </table>
+
+        <div class="note">
+            <strong>Scientific note:</strong>
+            Molecular weight and pI are theoretical sequence-based
+            estimates. GRAVY and aromaticity describe sequence
+            composition and do not establish actual protein structure
+            or biological function.
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>Research Report</h2>
+        <p class="description">
+            Download the sequence analysis results as a text report.
+        </p>
+
+        <button class="primary" onclick="downloadReport()">
+            Download Analysis Report
+        </button>
+    </section>
+
+</section>
+
+<section class="card">
+    <h2>About This Tool</h2>
+    <p class="description">
+        BioTrack Protein Sequence Analyzer is an educational
+        computational biology tool designed to explore protein
+        sequence composition and theoretical physicochemical properties.
+    </p>
+
+    <p class="description">
+        It is intended for academic and exploratory research.
+        Results should not be treated as experimentally verified
+        structural, functional or clinical predictions.
+    </p>
+</section>
+
+</main>
+
+<footer>
+    <strong>BioTrack</strong><br>
+    Advancing Biotechnology Through Data & Intelligence.<br>
+    Independent Student-Led Research Initiative
+</footer>
+
+<script>
+
+const aminoAcids = "ACDEFGHIKLMNPQRSTVWY";
+
+const names = {
+    A:"Alanine", C:"Cysteine", D:"Aspartic acid",
+    E:"Glutamic acid", F:"Phenylalanine", G:"Glycine",
+    H:"Histidine", I:"Isoleucine", K:"Lysine",
+    L:"Leucine", M:"Methionine", N:"Asparagine",
+    P:"Proline", Q:"Glutamine", R:"Arginine",
+    S:"Serine", T:"Threonine", V:"Valine",
+    W:"Tryptophan", Y:"Tyrosine"
+};
+
+const masses = {
+    A:89.09, R:174.20, N:132.12, D:133.10,
+    C:121.16, E:147.13, Q:146.15, G:75.07,
+    H:155.16, I:131.17, L:131.17, K:146.19,
+    M:149.21, F:165.19, P:115.13, S:105.09,
+    T:119.12, W:204.23, Y:181.19, V:117.15
+};
+
+const hydropathy = {
+    A:1.8, R:-4.5, N:-3.5, D:-3.5,
+    C:2.5, Q:-3.5, E:-3.5, G:-0.4,
+    H:-3.2, I:4.5, L:3.8, K:-3.9,
+    M:1.9, F:2.8, P:-1.6, S:-0.8,
+    T:-0.7, W:-0.9, Y:-1.3, V:4.2
+};
+
+let currentReport = "";
+
+document.getElementById("fastaFile").addEventListener("change", function(event) {
+    const file = event.target.files[0];
+
+    if (!file) return;
+
+    const reader = new FileReader();
+
+    reader.onload = function(e) {
+        document.getElementById("sequence").value = e.target.result;
+    };
+
+    reader.readAsText(file);
+});
+
+function cleanSequence(raw) {
+    return raw
+        .split(/\r?\n/)
+        .filter(line => !line.trim().startsWith(">"))
+        .join("")
+        .replace(/\s/g, "")
+        .toUpperCase();
+}
+
+function analyzeProtein() {
+
+    const errorBox = document.getElementById("error");
+    const successBox = document.getElementById("success");
+
+    errorBox.style.display = "none";
+    successBox.style.display = "none";
+
+    const raw = document.getElementById("sequence").value;
+    const sequence = cleanSequence(raw);
+
+    if (!sequence) {
+        showError("Please enter a protein sequence.");
+        return;
+    }
+
+    const invalid = [...new Set([...sequence].filter(a => !aminoAcids.includes(a)))];
+
+    if (invalid.length > 0) {
+        showError("Invalid amino acid symbols found: " + invalid.join(", ") +
+        ". Use only the 20 standard amino acid letters.");
+        return;
+    }
+
+    if (sequence.length < 2) {
+        showError("Please enter a sequence containing at least two amino acids.");
+        return;
+    }
+
+    const length = sequence.length;
+
+    const counts = {};
+
+    aminoAcids.split("").forEach(a => counts[a] = 0);
+
+    for (const aa of sequence) {
+        counts[aa]++;
+    }
+
+    // Molecular weight: residue masses plus one water molecule.
+    let molecularWeight = 18.015;
+
+    for (const aa of sequence) {
+        molecularWeight += masses[aa];
+    }
+
+    // GRAVY score.
+    let gravyTotal = 0;
+
+    for (const aa of sequence) {
+        gravyTotal += hydropathy[aa];
+    }
+
+    const gravy = gravyTotal / length;
+
+    // Aromaticity: F, W and Y.
+    const aromaticCount = counts.F + counts.W + counts.Y;
+    const aromaticity = aromaticCount / length;
+
+    // Charged residues: D, E, K, R and H.
+    const acidic = counts.D + counts.E;
+    const basic = counts.K + counts.R + counts.H;
+    const charged = acidic + basic;
+
+    // Theoretical pI using approximate side-chain and terminal pKa values.
+    function netCharge(pH) {
+
+        const pKa = {
+            N:9.69,
+            C:2.34,
+            D:3.86,
+            E:4.25,
+            Cys:8.33,
+            Y:10.07,
+            H:6.00,
+            K:10.50,
+            R:12.40
+        };
+
+        let positive = 1 / (1 + Math.pow(10, pH - pKa.N));
+        let negative = 1 / (1 + Math.pow(10, pKa.C - pH));
+
+        positive += counts.K / (1 + Math.pow(10, pH - pKa.K));
+        positive += counts.R / (1 + Math.pow(10, pH - pKa.R));
+        positive += counts.H / (1 + Math.pow(10, pH - pKa.H));
+
+        negative += counts.D / (1 + Math.pow(10, pKa.D - pH));
+        negative += counts.E / (1 + Math.pow(10, pKa.E - pH));
+        negative += counts.C / (1 + Math.pow(10, pKa.Cys - pH));
+        negative += counts.Y / (1 + Math.pow(10, pKa.Y - pH));
+
+        return positive - negative;
+    }
+
+    let low = 0;
+    let high = 14;
+
+    for (let i = 0; i < 100; i++) {
+        const mid = (low + high) / 2;
+
+        if (netCharge(mid) > 0) {
+            low = mid;
+        } else {
+            high = mid;
+        }
+    }
+
+    const pi = (low + high) / 2;
+
+    // Display overview.
+    document.getElementById("length").textContent = length;
+    document.getElementById("weight").textContent =
+        (molecularWeight / 1000).toFixed(2) + " kDa";
+    document.getElementById("pi").textContent = pi.toFixed(2);
+    document.getElementById("gravy").textContent = gravy.toFixed(3);
+    document.getElementById("aromaticity").textContent =
+        (aromaticity * 100).toFixed(2) + "%";
+    document.getElementById("charged").textContent = charged;
+
+    // Amino acid composition chart.
+    let chartHTML = "";
+
+    aminoAcids.split("").forEach(aa => {
+
+        const percentage = (counts[aa] / length) * 100;
+
+        chartHTML += `
+            <div class="bar-row">
+                <strong>${aa}</strong>
+                <div class="bar-bg">
+                    <div class="bar-fill" style="width:${percentage}%"></div>
+                </div>
+                <span>${percentage.toFixed(1)}%</span>
+            </div>
+        `;
+    });
+
+    document.getElementById("compositionChart").innerHTML = chartHTML;
+
+    // Composition table.
+    let tableHTML = "";
+
+    aminoAcids.split("").forEach(aa => {
+
+        const percentage = (counts[aa] / length) * 100;
+
+        tableHTML += `
+            <tr>
+                <td>${names[aa]} (${aa})</td>
+                <td>${counts[aa]}</td>
+                <td>${percentage.toFixed(2)}%</td>
+            </tr>
+        `;
+    });
+
+    document.getElementById("compositionTable").innerHTML = tableHTML;
+
+    // Physicochemical properties.
+    const properties = [
+        ["Sequence length", length + " amino acids"],
+        ["Molecular weight", molecularWeight.toFixed(2) + " Da"],
+        ["Theoretical isoelectric point", pi.toFixed(2)],
+        ["GRAVY score", gravy.toFixed(4)],
+        ["Aromaticity", (aromaticity * 100).toFixed(2) + "%"],
+        ["Acidic residues", acidic],
+        ["Basic residues", basic],
+        ["Total charged residues", charged],
+        ["Hydrophobic residues (A, V, I, L, M, F, W)", 
+            counts.A + counts.V + counts.I + counts.L + counts.M + counts.F + counts.W]
+    ];
+
+    let propertyHTML = "";
+
+    properties.forEach(item => {
+        propertyHTML += `
+            <tr>
+                <td><strong>${item[0]}</strong></td>
+                <td>${item[1]}</td>
+            </tr>
+        `;
+    });
+
+    document.getElementById("propertiesTable").innerHTML = propertyHTML;
+
+    currentReport =
+`BIOTRACK - PROTEIN SEQUENCE ANALYSIS REPORT
+
+Sequence:
+${sequence}
+
+OVERVIEW
+Sequence length: ${length} amino acids
+Molecular weight: ${molecularWeight.toFixed(2)} Da
+Theoretical pI: ${pi.toFixed(2)}
+GRAVY score: ${gravy.toFixed(4)}
+Aromaticity: ${(aromaticity * 100).toFixed(2)}%
+Acidic residues: ${acidic}
+Basic residues: ${basic}
+Charged residues: ${charged}
+
+AMINO ACID COMPOSITION
+` +
+    aminoAcids.split("").map(aa =>
+        `${names[aa]} (${aa}): ${counts[aa]} (${((counts[aa]/length)*100).toFixed(2)}%)`
+    ).join("\n") +
+`
+    
+SCIENTIFIC DISCLAIMER
+These are theoretical sequence-based calculations.
+They are not experimentally verified structural, functional or clinical predictions.
+
+BioTrack
+Advancing Biotechnology Through Data & Intelligence.
+`;
+
+    document.getElementById("results").style.display = "block";
+
+    successBox.textContent = "Protein sequence analyzed successfully.";
+    successBox.style.display = "block";
+
+    document.getElementById("results").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function showError(message) {
+    const errorBox = document.getElementById("error");
+    errorBox.textContent = message;
+    errorBox.style.display = "block";
+}
+
+function loadSample() {
+    document.getElementById("sequence").value =
+    "MKWVTFISLLLLFSSAYSRGVFRRDTHKSEIAHRFKDLGE";
+}
+
+function clearAll() {
+    document.getElementById("sequence").value = "";
+    document.getElementById("fastaFile").value = "";
+    document.getElementById("results").style.display = "none";
+    document.getElementById("error").style.display = "none";
+    document.getElementById("success").style.display = "none";
+    currentReport = "";
+}
+
+function downloadReport() {
+
+    if (!currentReport) return;
+
+    const blob = new Blob([currentReport], {
+        type: "text/plain"
+    });
+
+    const link = document.createElement("a");
+
+    link.href = URL.createObjectURL(blob);
+    link.download = "BioTrack_Protein_Analysis_Report.txt";
+
+    link.click();
+
+    URL.revokeObjectURL(link.href);
+}
+
+</script>
+
+</body>
+</html>
